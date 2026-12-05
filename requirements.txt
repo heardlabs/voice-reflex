@@ -1,0 +1,12 @@
+# Listener (runs on the robot's computer or any laptop that can reach the machine)
+viam-sdk>=0.85
+numpy
+typing_extensions
+sounddevice
+webrtcvad-wheels
+faster-whisper
+# Optional: only for LLM_BACKEND=anthropic. (http and command need no extra packages.)
+# anthropic
+# Tests
+pytest
+pytest-asyncio

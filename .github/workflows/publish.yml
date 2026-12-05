@@ -1,0 +1,36 @@
+# voice-reflex
+# Needs repo secrets VIAM_KEY_ID and VIAM_KEY_VALUE: an organization API key from the Viam app
+# (org settings -> API keys) for the org that owns the module's namespace in meta.json.
+# The module must exist once first:  viam module create --name voice-reflex --public-namespace heard
+name: publish
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        platform: [linux/amd64, linux/arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test
+        run: |
+          pip install viam-sdk numpy typing_extensions pytest pytest-asyncio
+          python -m pytest -q
+      - name: Build
+        run: ./build.sh
+      - name: Version from tag
+        id: v
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - uses: viamrobotics/upload-module@v1
+        with:
+          meta-path: meta.json
+          module-path: module.tar.gz
+          platform: ${{ matrix.platform }}
+          version: ${{ steps.v.outputs.version }}
+          key-id: ${{ secrets.VIAM_KEY_ID }}
+          key-value: ${{ secrets.VIAM_KEY_VALUE }}

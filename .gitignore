@@ -1,0 +1,7 @@
+.venv/
+.venv-module/
+vars.env
+__pycache__/
+*.pyc
+.pytest_cache/
+module.tar.gz

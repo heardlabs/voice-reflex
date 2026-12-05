@@ -1,0 +1,29 @@
+{
+  "$schema": "https://dl.viam.dev/module.schema.json",
+  "module_id": "heard:voice-reflex",
+  "visibility": "public",
+  "url": "https://github.com/heardlabs/voice-reflex",
+  "description": "Policy-agnostic voice reflex layer: wraps any arm so spoken commands can stop, slow or correct it.",
+  "models": [
+    {
+      "api": "rdk:component:arm",
+      "model": "heard:voice-reflex:guarded-arm",
+      "short_description": "Arm wrapper that holds, slows and offsets motion on reflex commands."
+    },
+    {
+      "api": "rdk:service:generic",
+      "model": "heard:voice-reflex:listener",
+      "short_description": "Listens on a mic and stops, slows or corrects an arm from speech. Stop never uses an LLM."
+    }
+  ],
+  "entrypoint": "run.sh",
+  "build": {
+    "build": "./build.sh",
+    "path": "module.tar.gz",
+    "arch": [
+      "linux/amd64",
+      "linux/arm64"
+    ]
+  },
+  "markdown_link": "README.md"
+}

@@ -1,0 +1,9 @@
+viam-sdk>=0.85
+numpy
+typing_extensions
+# voice-reflex service (needs the system PortAudio library: apt install libportaudio2)
+sounddevice
+webrtcvad-wheels
+faster-whisper
+# optional talk-back voice (else espeak-ng from apt):
+# piper-tts
